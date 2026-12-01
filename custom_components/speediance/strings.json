@@ -1,0 +1,154 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Speediance verbinden",
+        "description": "Zugangsdaten deines Speediance-Accounts. Gym Monster 2: Gerätetyp ist noch unbekannt – mit 1 starten und über die Aktion „Übungsbibliothek abrufen“ testen.",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort",
+          "region": "Region",
+          "device_type": "Gerätetyp (1 = Gym Monster 1)",
+          "weight_unit": "Gewichtseinheit im Speediance-Account"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Speediance neu anmelden",
+        "data": {
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Anmeldung fehlgeschlagen (E-Mail/Passwort/Region prüfen)",
+      "cannot_connect": "Speediance-Server nicht erreichbar"
+    },
+    "abort": {
+      "already_configured": "Dieser Account ist bereits eingerichtet",
+      "reauth_successful": "Neu angemeldet"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Speediance-Optionen",
+        "data": {
+          "device_type": "Gerätetyp",
+          "weight_unit": "Gewichtseinheit im Account",
+          "history_days": "Verlauf (Tage)",
+          "scan_minutes": "Abfrage-Intervall (Minuten)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_workout": {
+        "name": "Letztes Training"
+      },
+      "last_workout_time": {
+        "name": "Letztes Training Zeitpunkt"
+      },
+      "days_since_last": {
+        "name": "Tage seit letztem Training"
+      },
+      "sessions_this_week": {
+        "name": "Trainings diese Woche"
+      },
+      "volume_7d": {
+        "name": "Volumen 7 Tage"
+      },
+      "minutes_7d": {
+        "name": "Trainingszeit 7 Tage"
+      },
+      "calories_7d": {
+        "name": "Kalorien 7 Tage"
+      },
+      "history": {
+        "name": "Trainingsverlauf"
+      }
+    }
+  },
+  "services": {
+    "get_workouts": {
+      "name": "Trainings abrufen",
+      "description": "Liefert die Einheiten der letzten Tage, optional mit Sätzen/Gewichten.",
+      "fields": {
+        "days": {
+          "name": "Tage",
+          "description": "Zeitraum in Tagen"
+        },
+        "details": {
+          "name": "Details",
+          "description": "Sätze, Wiederholungen und Gewichte mitliefern (max. 20 Einheiten)"
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nur bei mehreren Accounts nötig"
+        }
+      }
+    },
+    "get_session": {
+      "name": "Einheit abrufen",
+      "description": "Alle Details einer Einheit.",
+      "fields": {
+        "training_id": {
+          "name": "Training-ID",
+          "description": "training_id aus dem Verlauf"
+        },
+        "raw": {
+          "name": "Rohdaten",
+          "description": "Telemetrie nicht verdichten"
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nur bei mehreren Accounts nötig"
+        }
+      }
+    },
+    "get_library": {
+      "name": "Übungsbibliothek abrufen",
+      "description": "Übungen mit IDs für eigene Programme.",
+      "fields": {
+        "search": {
+          "name": "Suche",
+          "description": "Teil des Übungsnamens (englisch)"
+        },
+        "muscle": {
+          "name": "Muskel",
+          "description": "z. B. Pecs, Lats, Quads"
+        },
+        "device_type": {
+          "name": "Gerätetyp",
+          "description": "Überschreibt den eingestellten Gerätetyp (zum Testen)"
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nur bei mehreren Accounts nötig"
+        }
+      }
+    },
+    "create_program": {
+      "name": "Programm erstellen",
+      "description": "Legt ein eigenes Trainingsprogramm im Speediance-Account an. Gewichte in kg.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Programmname"
+        },
+        "exercises": {
+          "name": "Übungen",
+          "description": "Liste mit id, title und sets (reps, weight in kg, rest in s, mode 1=Standard)"
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Optional: today oder JJJJ-MM-TT, reserviert das Programm am Gerät"
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nur bei mehreren Accounts nötig"
+        }
+      }
+    }
+  }
+}
