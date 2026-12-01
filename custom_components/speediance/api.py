@@ -341,6 +341,15 @@ class SpeedianceClient:
 
     # ---------- Schreiben ----------
 
+    async def reserve_program(self, code: str, day: str, device_type: int) -> None:
+        """Vorhandenes Programm am Gerät für einen Tag (JJJJ-MM-TT) einplanen."""
+        env = await self.post(
+            "/app/templateReservation",
+            {"status": 1, "deviceType": device_type, "thatDay": day, "templateCode": code},
+        )
+        if env.get("code") != 0 or env.get("data") is not True:
+            raise SpeedianceError(f"Einplanen {day}: {self._text(env)}")
+
     async def create_program(
         self,
         name: str,

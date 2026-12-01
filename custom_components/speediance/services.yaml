@@ -57,3 +57,17 @@ create_program:
     config_entry_id:
       selector:
         config_entry: {integration: speediance}
+reserve_program:
+  fields:
+    template_code:
+      required: true
+      selector:
+        text:
+    dates:
+      required: true
+      example: '["2026-12-07", "2026-12-14"]'
+      selector:
+        object:
+    config_entry_id:
+      selector:
+        config_entry: {integration: speediance}

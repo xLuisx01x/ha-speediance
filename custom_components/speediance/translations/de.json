@@ -149,6 +149,24 @@
           "description": "Nur bei mehreren Accounts nötig"
         }
       }
+    },
+    "reserve_program": {
+      "name": "Programm einplanen",
+      "description": "Plant ein vorhandenes Programm am Gerät für einen oder mehrere Tage ein.",
+      "fields": {
+        "template_code": {
+          "name": "Programm-Code",
+          "description": "Code, den „Programm erstellen“ zurückgibt"
+        },
+        "dates": {
+          "name": "Tage",
+          "description": "Liste von Daten (JJJJ-MM-TT) oder today"
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nur bei mehreren Accounts nötig"
+        }
+      }
     }
   }
 }

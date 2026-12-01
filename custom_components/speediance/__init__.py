@@ -33,6 +33,7 @@ from .const import (
     SERVICE_GET_LIBRARY,
     SERVICE_GET_SESSION,
     SERVICE_GET_WORKOUTS,
+    SERVICE_RESERVE_PROGRAM,
     UNIT_KG,
 )
 from .coordinator import SpeedianceCoordinator
@@ -148,6 +149,34 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             raise HomeAssistantError(str(err)) from err
         return result
 
+    async def reserve_program(call: ServiceCall) -> ServiceResponse:
+        entry = _entry(hass, call)
+        coord: SpeedianceCoordinator = entry.runtime_data
+        dt = int(entry.data.get(CONF_DEVICE_TYPE, DEFAULT_DEVICE_TYPE))
+        results = {}
+        for d in call.data["dates"]:
+            day = date.today().isoformat() if d == "today" else (
+                d.isoformat() if isinstance(d, date) else str(d))
+            try:
+                await coord.client.reserve_program(call.data["template_code"], day, dt)
+                results[day] = "ok"
+            except SpeedianceError as err:
+                results[day] = str(err)
+        return {"results": results}
+
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_RESERVE_PROGRAM,
+        reserve_program,
+        schema=vol.Schema(
+            {
+                **ENTRY_FIELD,
+                vol.Required("template_code"): cv.string,
+                vol.Required("dates"): vol.All(cv.ensure_list, [vol.Any("today", cv.date, cv.string)]),
+            }
+        ),
+        supports_response=SupportsResponse.OPTIONAL,
+    )
     hass.services.async_register(
         DOMAIN,
         SERVICE_GET_WORKOUTS,
