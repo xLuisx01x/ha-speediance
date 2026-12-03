@@ -54,6 +54,9 @@ create_program:
       example: "today"
       selector:
         text:
+    device_type:
+      selector:
+        number: {min: 1, max: 20, mode: box}
     config_entry_id:
       selector:
         config_entry: {integration: speediance}
@@ -68,6 +71,23 @@ reserve_program:
       example: '["2026-12-07", "2026-12-14"]'
       selector:
         object:
+    device_type:
+      selector:
+        number: {min: 1, max: 20, mode: box}
+    config_entry_id:
+      selector:
+        config_entry: {integration: speediance}
+api_get:
+  fields:
+    path:
+      required: true
+      example: "/app/v2/customTrainingTemplate/list"
+      selector:
+        text:
+    raw:
+      default: false
+      selector:
+        boolean:
     config_entry_id:
       selector:
         config_entry: {integration: speediance}

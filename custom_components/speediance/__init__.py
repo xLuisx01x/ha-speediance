@@ -141,7 +141,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             result = await coord.client.create_program(
                 name=call.data["name"],
                 exercises=call.data["exercises"],
-                device_type=int(entry.data.get(CONF_DEVICE_TYPE, DEFAULT_DEVICE_TYPE)),
+                device_type=int(
+                    call.data.get(CONF_DEVICE_TYPE)
+                    or entry.data.get(CONF_DEVICE_TYPE, DEFAULT_DEVICE_TYPE)
+                ),
                 weight_unit=entry.data.get(CONF_WEIGHT_UNIT, UNIT_KG),
                 reserve_date=reserve,
             )
@@ -152,7 +155,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async def reserve_program(call: ServiceCall) -> ServiceResponse:
         entry = _entry(hass, call)
         coord: SpeedianceCoordinator = entry.runtime_data
-        dt = int(entry.data.get(CONF_DEVICE_TYPE, DEFAULT_DEVICE_TYPE))
+        dt = int(
+            call.data.get(CONF_DEVICE_TYPE)
+            or entry.data.get(CONF_DEVICE_TYPE, DEFAULT_DEVICE_TYPE)
+        )
         results = {}
         for d in call.data["dates"]:
             day = date.today().isoformat() if d == "today" else (
@@ -164,6 +170,32 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 results[day] = str(err)
         return {"results": results}
 
+    async def api_get(call: ServiceCall) -> ServiceResponse:
+        """Diagnose: beliebigen GET-Pfad der Speediance-API abfragen."""
+        entry = _entry(hass, call)
+        coord: SpeedianceCoordinator = entry.runtime_data
+        path = call.data["path"]
+        if not path.startswith("/") or "://" in path:
+            raise ServiceValidationError("Pfad muss mit / beginnen")
+        try:
+            env = await coord.client.get(path)
+        except SpeedianceError as err:
+            return {"error": str(err)}
+        return env if call.data["raw"] else compact(env)
+
+    hass.services.async_register(
+        DOMAIN,
+        "api_get",
+        api_get,
+        schema=vol.Schema(
+            {
+                **ENTRY_FIELD,
+                vol.Required("path"): cv.string,
+                vol.Optional("raw", default=False): cv.boolean,
+            }
+        ),
+        supports_response=SupportsResponse.ONLY,
+    )
     hass.services.async_register(
         DOMAIN,
         SERVICE_RESERVE_PROGRAM,
@@ -173,6 +205,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 **ENTRY_FIELD,
                 vol.Required("template_code"): cv.string,
                 vol.Required("dates"): vol.All(cv.ensure_list, [vol.Any("today", cv.date, cv.string)]),
+                vol.Optional(CONF_DEVICE_TYPE): vol.Coerce(int),
             }
         ),
         supports_response=SupportsResponse.OPTIONAL,
@@ -231,6 +264,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                     cv.ensure_list, [EXERCISE_SCHEMA], vol.Length(min=1)
                 ),
                 vol.Optional("date"): vol.Any("today", cv.date, cv.string),
+                vol.Optional(CONF_DEVICE_TYPE): vol.Coerce(int),
             }
         ),
         supports_response=SupportsResponse.OPTIONAL,

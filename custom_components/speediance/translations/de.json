@@ -147,6 +147,10 @@
         "config_entry_id": {
           "name": "Account",
           "description": "Nur bei mehreren Accounts nötig"
+        },
+        "device_type": {
+          "name": "Gerätetyp",
+          "description": "Optional: überschreibt den eingestellten Gerätetyp"
         }
       }
     },
@@ -161,6 +165,28 @@
         "dates": {
           "name": "Tage",
           "description": "Liste von Daten (JJJJ-MM-TT) oder today"
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Nur bei mehreren Accounts nötig"
+        },
+        "device_type": {
+          "name": "Gerätetyp",
+          "description": "Optional: überschreibt den eingestellten Gerätetyp"
+        }
+      }
+    },
+    "api_get": {
+      "name": "API abfragen (Diagnose)",
+      "description": "Fragt einen GET-Pfad der Speediance-API ab – nur zur Fehlersuche.",
+      "fields": {
+        "path": {
+          "name": "Pfad",
+          "description": "z. B. /app/..."
+        },
+        "raw": {
+          "name": "Rohdaten",
+          "description": "Nicht verdichten"
         },
         "config_entry_id": {
           "name": "Account",
